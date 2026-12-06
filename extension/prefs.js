@@ -14,15 +14,23 @@ import {
 const DESKTOP_SPECIAL_ROWS = Object.freeze([
     ['show-home', 'show_home', 'Show Personal Home Folder', 'Display a shortcut to your home directory on the desktop grid'],
     ['show-trash', 'show_trash', 'Show Trash Icon', 'Display the freedesktop Trash shortcut with live empty/full icon state'],
-    ['show-volumes', 'show_volumes', 'Show External &amp; Removable Drives', 'Display mounted USB drives, SD cards, and external volumes'],
-    ['show-network-volumes', 'show_network_volumes', 'Show Mounted Network Volumes', 'Display remote SFTP, SMB, NFS, and WebDAV mounts on the desktop'],
+    ['show-volumes',
+        'show_volumes', 'Show External &amp; Removable Drives', 'Display mounted USB drives, SD cards, and external volumes'],
+    ['show-network-volumes',
+        'show_network_volumes',
+            'Show Mounted Network Volumes', 'Display remote SFTP, SMB, NFS, and WebDAV mounts on the desktop'],
 ]);
 
 const DESKTOP_FILE_ROWS = Object.freeze([
-    ['show-hidden-files', 'show_hidden_files', 'Show Hidden Files (.dotfiles)', 'Include hidden files and folders starting with a dot in ~/Desktop'],
-    ['show-link-emblem', 'show_link_emblem', 'Show Symbolic Link Emblem', 'Display a link badge overlay on symlink desktop tiles'],
-    ['single-click-open', 'single_click_open', 'Single-Click to Open Items', 'Open files and folders on single click instead of double click'],
-    ['multi-monitor', 'multi_monitor', 'Show Desktop Icons on All Monitors', 'Render the desktop icon grid across all connected displays'],
+    ['show-hidden-files',
+        'show_hidden_files',
+            'Show Hidden Files (.dotfiles)', 'Include hidden files and folders starting with a dot in ~/Desktop'],
+    ['show-link-emblem',
+        'show_link_emblem', 'Show Symbolic Link Emblem', 'Display a link badge overlay on symlink desktop tiles'],
+    ['single-click-open',
+        'single_click_open', 'Single-Click to Open Items', 'Open files and folders on single click instead of double click'],
+    ['multi-monitor',
+        'multi_monitor', 'Show Desktop Icons on All Monitors', 'Render the desktop icon grid across all connected displays'],
 ]);
 
 function add_bound_switches(group, specs, settings, bindings) {

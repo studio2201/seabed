@@ -142,7 +142,8 @@ export class DesktopIconTile {
         this._press_sig = 0;
         this._click_sig = this.actor.connect('clicked', () => this._activate_primary());
         if (typeof Clutter.ClickGesture === 'function') {
-            const right_gesture = new Clutter.ClickGesture({ required_button: Clutter.BUTTON_SECONDARY, recognize_on_press: true });
+            const right_gesture = new Clutter.ClickGesture({ required_button: Clutter.BUTTON_SECONDARY,
+                recognize_on_press: true });
             right_gesture.connect('recognize', () => {
                 this.callbacks?.on_select?.(this);
                 const { x, y } = right_gesture.get_coords_abs();
@@ -193,7 +194,8 @@ export class DesktopIconTile {
     getDragActorSource() { return this.icon; }
     handleDragOver(source) {
         const ext = Boolean(Main.xdndHandler && source === Main.xdndHandler);
-        if (!ext && (!source || source === this || !source.entry || source.entry.is_special)) return DND.DragMotionResult.CONTINUE;
+        if (!ext &&
+            (!source || source === this || !source.entry || source.entry.is_special)) return DND.DragMotionResult.CONTINUE;
         if (!is_drop_target_entry(this.entry)) return DND.DragMotionResult.CONTINUE;
         this.callbacks?.on_tile_drag_over?.(this, ext);
         return DND.DragMotionResult.MOVE_DROP;
