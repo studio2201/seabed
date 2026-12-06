@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Typed wrapper (ExtensionSettings) around Seabed desktop icon GSettings schema.
 
-import { format_rgba, parse_rgba } from './color.js';
+import { format_rgba, parse_rgba } from '../../../shell/ui/settings/color.js';
 
 export const ICON_SIZES = Object.freeze(['tiny', 'small', 'standard', 'large']);
 export const START_CORNERS = Object.freeze(['top-left', 'top-right', 'bottom-left', 'bottom-right']);

@@ -9,7 +9,7 @@ import Pango from 'gi://Pango';
 import St from 'gi://St';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { build_label_inline_style, build_tile_inline_style, compute_cell_dimensions } from '../ui/tile_style.js';
+import { build_label_inline_style, build_tile_inline_style, compute_cell_dimensions } from '../../core/ui/tile_style.js';
 import { is_drop_target_entry } from './context_menu.js';
 
 const DOUBLE_CLICK_MS = 400;

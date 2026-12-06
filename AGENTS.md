@@ -42,14 +42,14 @@ Seabed (`seabed@studio2201.github.io`) is built on four uncompromising engineeri
 
 ### GNOME Shell Extension (`extension/` — 11 JS pages across 2 domain trees)
 - **Root Entrypoints**:
-  - [`extension/extension.js`](extension/extension.js): `SeabedExtension extends Extension` EGO lifecycle entrypoint.
-  - [`extension/prefs.js`](extension/prefs.js): `SeabedPreferences extends ExtensionPreferences` 4-tab GTK4 / Libadwaita preferences UI.
+  - [`extension/extension.js`](shell/extension.js): `SeabedExtension extends Extension` EGO lifecycle entrypoint.
+  - [`extension/prefs.js`](shell/prefs.js): `SeabedPreferences extends ExtensionPreferences` 4-tab GTK4 / Libadwaita preferences UI.
 - **Native Compositor Desktop Engine (`extension/desktop/` — 5 pages)**:
-  - [`desktop_manager.js`](extension/desktop/desktop_manager.js): `Main.layoutManager._backgroundGroup` desktop canvas lifecycle, monitor workarea tracking, and stylesheet manager.
-  - [`desktop_grid.js`](extension/desktop/desktop_grid.js): Pure desktop entry sorting (`NAME`, `DESCENDINGNAME`, `MODIFIEDTIME`, `KIND`, `SIZE`) and 4-corner grid slot coordinate math.
-  - [`file_scanner.js`](extension/desktop/file_scanner.js): Async `~/Desktop` enumerator, Home & `trash:///` inspector, `Gio.VolumeMonitor` mount tracker, and debounced `Gio.FileMonitor` watcher.
-  - [`icon_tile.js`](extension/desktop/icon_tile.js): `St.Button` desktop icon tile actor with symlink emblem, hover/selection accent border, single/double-click activation, and right-click dispatch.
-  - [`context_menu.js`](extension/desktop/context_menu.js): Native GNOME Shell `PopupMenu` for desktop background and icon right-click actions (`Open`, `Move to Trash`, `Empty Trash`, `Unmount`, `New Folder`, `Sort Desktop By`, `Seabed Settings & About…`).
+  - [`desktop_manager.js`](shell/desktop/desktop_manager.js): `Main.layoutManager._backgroundGroup` desktop canvas lifecycle, monitor workarea tracking, and stylesheet manager.
+  - [`desktop_grid.js`](core/desktop/desktop_grid.js): Pure desktop entry sorting (`NAME`, `DESCENDINGNAME`, `MODIFIEDTIME`, `KIND`, `SIZE`) and 4-corner grid slot coordinate math.
+  - [`file_scanner.js`](shell/desktop/file_scanner.js): Async `~/Desktop` enumerator, Home & `trash:///` inspector, `Gio.VolumeMonitor` mount tracker, and debounced `Gio.FileMonitor` watcher.
+  - [`icon_tile.js`](shell/desktop/icon_tile.js): `St.Button` desktop icon tile actor with symlink emblem, hover/selection accent border, single/double-click activation, and right-click dispatch.
+  - [`context_menu.js`](shell/desktop/context_menu.js): Native GNOME Shell `PopupMenu` for desktop background and icon right-click actions (`Open`, `Move to Trash`, `Empty Trash`, `Unmount`, `New Folder`, `Sort Desktop By`, `Seabed Settings & About…`).
 - **UI, Styling & Settings (`extension/ui/` — 4 JS pages + stylesheet)**:
-  - [`tile_style.js`](extension/ui/tile_style.js), `stylesheet.css`
-  - `settings/`: [`color.js`](extension/ui/settings/color.js), [`gsettings.js`](extension/ui/settings/gsettings.js), [`prefs_pages.js`](extension/ui/settings/prefs_pages.js)
+  - [`tile_style.js`](core/ui/tile_style.js), `stylesheet.css`
+  - `settings/`: [`color.js`](shell/ui/settings/color.js), [`gsettings.js`](core/ui/settings/gsettings.js), [`prefs_pages.js`](shell/ui/settings/prefs_pages.js)

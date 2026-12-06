@@ -7,7 +7,7 @@ import Meta from 'gi://Meta';
 import St from 'gi://St';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
 import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
-import { parse_uri_list } from './desktop_grid.js';
+import { parse_uri_list } from '../../core/desktop/desktop_grid.js';
 import { MAX_DESKTOP_ENTRIES, MAX_TRASH_PROBES, resolve_desktop_dir_path } from './file_scanner.js';
 import { launch_desktop_entry } from './icon_tile.js';
 
