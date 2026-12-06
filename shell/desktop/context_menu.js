@@ -29,7 +29,7 @@ function open_uri_in_files(uri) {
     }
 }
 
-export function create_new_desktop_folder(on_done) {
+function create_new_desktop_folder(on_done) {
     const desk_dir = Gio.File.new_for_path(resolve_desktop_dir_path());
     for (let idx = 1; idx <= 64; idx += 1) {
         const candidate = desk_dir.get_child(idx === 1 ? 'New Folder' : `New Folder (${idx})`);
@@ -41,7 +41,7 @@ export function create_new_desktop_folder(on_done) {
     }
 }
 
-export function empty_trash_async(on_done) {
+function empty_trash_async(on_done) {
     Gio.DBus.session.call(
         'org.gnome.Nautilus', '/org/gnome/Nautilus/FileOperations2',
         'org.gnome.Nautilus.FileOperations2', 'EmptyTrash',
@@ -78,7 +78,7 @@ export function empty_trash_async(on_done) {
 }
 
 
-export function open_terminal_in_dir(dir_path) {
+function open_terminal_in_dir(dir_path) {
     if (!dir_path) return;
     const candidates = [
         'org.gnome.Ptyxis.desktop', 'org.gnome.Console.desktop', 'org.gnome.Terminal.desktop',

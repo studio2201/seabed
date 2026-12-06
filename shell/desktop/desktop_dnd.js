@@ -7,6 +7,7 @@ import { build_drop_preview_inline_style, compute_cell_dimensions } from '../../
 import { move_uri_to_target, move_uris_to_target, read_external_dnd_uris } from './context_menu.js';
 import { compute_dropped_file_slots, snap_pixel_to_slot, sort_desktop_entries } from '../../core/desktop/desktop_grid.js';
 import { resolve_desktop_dir_path } from './file_scanner.js';
+import { find_open_file_manager_target_at } from './icon_tile.js';
 
 export function _clear_drop_previews(tiler, ) {
     for (const c of tiler.canvases) { c.preview.hide(); for (const tile of c.tiles.values()) tile.set_drop_hover(false); }

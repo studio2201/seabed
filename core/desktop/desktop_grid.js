@@ -61,7 +61,7 @@ export function sort_desktop_entries(entries, arrange_order = 'NAME', sort_speci
     return copy;
 }
 
-export function compute_grid_metrics(workarea, cell_width, cell_height, start_corner = 'top-left', gap = 8) {
+function compute_grid_metrics(workarea, cell_width, cell_height, start_corner = 'top-left', gap = 8) {
     const pad = 16;
     const wx = Number(workarea?.x) || 0;
     const wy = Number(workarea?.y) || 0;
@@ -85,7 +85,7 @@ export function compute_grid_metrics(workarea, cell_width, cell_height, start_co
     };
 }
 
-export function slot_to_pixel(col, row, m) {
+function slot_to_pixel(col, row, m) {
     const c = Math.max(0, Math.min(m.max_cols - 1, Math.floor(Number(col) || 0)));
     const r = Math.max(0, Math.min(m.max_rows - 1, Math.floor(Number(row) || 0)));
     const x = m.right_anchored ? m.wx + m.pad + m.ww - m.cw - c * m.step_x : m.wx + m.pad + c * m.step_x;
