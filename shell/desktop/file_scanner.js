@@ -8,7 +8,7 @@ import GioUnix from 'gi://GioUnix';
 
 export const MAX_DESKTOP_ENTRIES = 256;
 export const MAX_TRASH_PROBES = 64;
-export const MAX_VOLUMES = 32;
+const MAX_VOLUMES = 32;
 
 export function load_square_image_gicon(img_path, fallback_file) {
     try {

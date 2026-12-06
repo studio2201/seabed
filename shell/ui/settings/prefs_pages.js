@@ -4,7 +4,6 @@
 export {
     bind_settings_keys,
     make_combo_row,
-    make_spin_row,
     make_switch_row,
 } from './prefs_rows.js';
 
