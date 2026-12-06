@@ -9,7 +9,7 @@
 [![License: GPL-3.0-or-later](https://img.shields.io/badge/License-GPL--3.0--or--later-blue.svg)](LICENSE)
 [![Star on GitHub](https://img.shields.io/github/stars/studio2201/seabed?style=social)](https://github.com/studio2201/seabed)
 
-**Seabed** (`seabed@studio2201.github.io`) is a fast, zero-subprocess, Wayland-native **Desktop Icons** extension for **GNOME Shell 45–50**. It renders your `~/Desktop` files, folders, `.desktop` application launchers, Personal Home folder, Trash (`trash:///`), and mounted external/network drives directly inside `Main.layoutManager._backgroundGroup`—with **zero fake `Meta.Window` objects**, **zero external GTK3 subprocesses**, **bidirectional native drag-and-drop** (grid repositioning with live target-slot highlight preview, dropping onto folders/Trash/drives, dragging from the desktop into open File Manager windows, and dragging from File Manager windows onto the desktop), **live image & thumbnail previews**, Kelp/Reef accent selection borders, native right-click context menus, and a **4-tab Libadwaita Settings & About dialog**.
+**Seabed** (`seabed@studio2201.github.io`) is a fast, zero-subprocess, Wayland-native **Desktop Icons** extension for **GNOME Shell 51**. It renders your `~/Desktop` files, folders, `.desktop` application launchers, Personal Home folder, Trash (`trash:///`), and mounted external/network drives directly inside `Main.layoutManager._backgroundGroup`—with **zero fake `Meta.Window` objects**, **zero external GTK3 subprocesses**, **bidirectional native drag-and-drop** (grid repositioning with live target-slot highlight preview, dropping onto folders/Trash/drives, dragging from the desktop into open File Manager windows, and dragging from File Manager windows onto the desktop), **live image & thumbnail previews**, Kelp/Reef accent selection borders, native right-click context menus, and a **4-tab Libadwaita Settings & About dialog**.
 
 Derived from [Desktop Icons NG (DING)](https://gitlab.com/rastersoft/desktop-icons-ng) (`ding@rastersoft.com`) — stripped of the external GTK3 `ding.js` subprocess and X11 window-title coordinate emulation hacks (`emulateX11WindowType.js`), and engineered under the same strict [`AGENTS.md`](AGENTS.md) Page Rule and EGO standards as [**Kelp**](https://github.com/studio2201/kelp), [**Reef**](https://github.com/studio2201/reef), and [**Shoal**](https://github.com/studio2201/shoal). Official project artwork is archived in [`brand/`](brand/) (`icon-512.png`, `icon-256.png`, `icon-160.png`, `favicon-64.png`).
 
@@ -33,7 +33,7 @@ Derived from [Desktop Icons NG (DING)](https://gitlab.com/rastersoft/desktop-ico
 
 ## Quick Install
 
-Download `seabed@studio2201.github.io.shell-extension.zip` from [**GitHub Releases (`v1.6.1`)**](https://github.com/studio2201/seabed/releases/latest):
+Download `seabed@studio2201.github.io.shell-extension.zip` from [**GitHub Releases (`v1.8.0`)**](https://github.com/studio2201/seabed/releases/latest):
 
 ```bash
 gnome-extensions install --force seabed@studio2201.github.io.shell-extension.zip
@@ -55,13 +55,13 @@ gnome-extensions prefs seabed@studio2201.github.io
 | **1. Desktop & Icons** | Show Personal Home Folder, Show Trash Icon (`trash:///`), Show Mounted External Drives, Show Network Drives, Show Hidden Files (`.dotfiles`), Show Symlink Emblem Badge, Single-Click to Open, Show on All Monitors, and **Reset to Seabed Defaults**. |
 | **2. Grid & Sorting** | Icon Size (`Tiny 32px`, `Small 36px`, `Standard 48px`, `Large 64px`), Start Corner (`Top Left`, `Top Right`, `Bottom Left`, `Bottom Right`), Arrange Order (`Name A -> Z`, `Name Z -> A`, `Modified Time`, `Kind / Type`, `File Size`), and Sort Special Folders Alongside Files toggle. |
 | **3. Appearance & Borders** | Dark Text in Icon Labels (for light wallpapers), Show Selection & Hover Border Ring, Accent Border Color picker, **Quick Color Presets** (*Gruvbox Amber*, *Kelp Emerald*, *Ocean Cyan*, *Coral Red*), **Sync Color Across Suite** (`Sync Suite Color` across all installed Studio 2201 extensions), Border Width (`0–8 px`), and Border Corner Radius (`0–24 px`). |
-| **4. About & Support** | Release version (`v1.6.1`), `GPL-3.0-or-later` license & Desktop Icons NG attribution, **Star Seabed on GitHub**, **Tuition, Not Coffee — Help send my daughter to college**, **Project Website**, and **Report an Issue**. |
+| **4. About & Support** | Release version (`v1.8.0`), `GPL-3.0-or-later` license & Desktop Icons NG attribution, **Star Seabed on GitHub**, **Tuition, Not Coffee — Help send my daughter to college**, **Project Website**, and **Report an Issue**. |
 
 ---
 
 ## Multi-Distro & `systemd` Integration
 
-Seabed works out of the box across **GNOME Shell 45, 46, 47, 48, 49, and 50** on **Fedora, Debian, Ubuntu, Arch Linux, openSUSE, and NixOS**:
+Seabed works out of the box across **GNOME Shell 51** on **Fedora, Debian, Ubuntu, Arch Linux, openSUSE, and NixOS**:
 
 - **`systemd-logind` Lock & Suspend Lifecycle**: Declares `"session-modes": ["user"]` so screen lock (`unlock-dialog`) cleanly destroys all background actors, cancels in-flight `Gio.Cancellable` enumerations, disconnects `Gio.FileMonitor` and `Gio.VolumeMonitor` signals, and unloads the stylesheet on `disable()`.
 - **Cross-Distro Desktop & File Manager Support**: Resolves localized `~/Desktop` paths via `GLib.get_user_special_dir(GLib.UserDirectory.DIRECTORY_DESKTOP)` and opens files, folders, `trash:///`, and mounted volumes with the default file manager (Nautilus/Files, Dolphin, Thunar, Nemo) or launches `.desktop` shortcuts via `GioUnix.DesktopAppInfo`.
