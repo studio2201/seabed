@@ -171,9 +171,13 @@ export function parse_uri_list(raw_text) {
     return out;
 }
 
-export function compute_dropped_file_slots(count,
-    start_col,
-    start_row, workarea, cell_width, cell_height, start_corner = 'top-left', gap = 8, custom_slots = null, entries = null) {
+// Computes the free grid slots for a file drop. The `drop` argument carries the
+// drop request (count, start_col, start_row, custom_slots, entries) and the
+// `layout` argument carries the grid geometry (workarea, cell_width,
+// cell_height, start_corner, gap).
+export function compute_dropped_file_slots(drop, layout) {
+    const { count, start_col, start_row, custom_slots = null, entries = null } = drop;
+    const { workarea, cell_width, cell_height, start_corner = 'top-left', gap = 8 } = layout;
     const n = Math.max(0, Math.min(256, Math.floor(Number(count) || 0)));
     if (n === 0) return [];
     const m = compute_grid_metrics(workarea, cell_width, cell_height, start_corner, gap);

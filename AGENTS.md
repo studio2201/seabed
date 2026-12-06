@@ -16,10 +16,10 @@ Seabed (`seabed@studio2201.github.io`) is built on four uncompromising engineeri
 
 ---
 
-## 2. The Page Rule & Directory Density (Enforced by `tests/test_refusal.js`)
+## 2. The Page Rule & Directory Density (Enforced by `harbor verify` and `tests/test_refusal.js`)
 
-- **File Line Bounds**: Every `.js` source file in the repository (`extension/`, `tests/`) **must** be between **16 and 256 lines** (`16..=256`), and every line **must** be at most **200 characters** (`<= 200`).
-- **Directory Density**: Every directory in the repository (`root`, `tests/`, `extension/`, and all subdirectories) **must** contain **at most 8 visible entries** (`<= 8`).
+- **File Line Bounds**: Every `.js` source file in the repository (`core/`, `shell/`, `tests/`) **must** be between **16 and 256 lines** (`16..=256`), and every line **must** be at most **128 characters** (`<= 128`).
+- **Directory Density**: Every directory in the repository (`root`, `core/`, `shell/`, `tests/`, and all subdirectories) **must** contain **at most 8 visible entries** (`<= 8`).
 - **Banned Generic Names**: Generic grab-bag names (`util`, `utils`, `lib`, `helper`, `helpers`, `common`, `misc`, `shared`, `base`, `core`, `types`, `mod`) are strictly forbidden.
 - **2-Line SPDX + Concise Module Header**:
    - Line 1 of every `.js` file must be `// SPDX-License-Identifier: GPL-3.0-or-later`.
@@ -30,26 +30,31 @@ Seabed (`seabed@studio2201.github.io`) is built on four uncompromising engineeri
 ## 3. Process-Boundary & GNOME Shell / EGO Lifecycle Invariants (`tests/test_refusal.js`)
 
 - **ES2022 Strictness**: Zero `var` declarations (`const`/`let` only) and zero loose equality operators (`===`/`!==` only).
-- **Process Boundary Separation**: `shell/prefs.js` runs in the GTK4 `gnome-extensions-app` process. Neither `prefs.js` nor any module in its import chain (`desktop/desktop_grid.js`, `ui/tile_style.js`, `ui/settings/color.js`, `ui/settings/gsettings.js`, `ui/settings/prefs_pages.js`) may import compositor-only typelibs (`gi://Meta`, `gi://Clutter`, `gi://St`, `gi://Shell`, `resource:///org/gnome/shell/*`).
+- **Process Boundary Separation**: `shell/prefs.js` runs in the GTK4 `gnome-extensions-app` process. Neither `prefs.js` nor any module in its import chain (`core/desktop/desktop_grid.js`, `core/ui/tile_style.js`, `shell/ui/settings/color.js`, `core/ui/settings/gsettings.js`, `shell/ui/settings/prefs_pages.js`, `shell/ui/settings/prefs_rows.js`, `shell/ui/settings/appearance_page.js`, `shell/ui/settings/about_page.js`) may import compositor-only typelibs (`gi://Meta`, `gi://Clutter`, `gi://St`, `gi://Shell`, `resource:///org/gnome/shell/*`).
 - **Deterministic EGO Teardown**: `shell/extension.js` performs zero top-level work at import time and deterministically cleans up all `Main.layoutManager._backgroundGroup` actors, `Gio.FileMonitor` instances, `Gio.VolumeMonitor` signal connections, `Gio.Cancellable` handles, named `GLib` timers, popup menus, and loaded stylesheets on `disable()`.
 
 ---
 
 ## 4. Functional Page Map
 
-### Verification & Test Suite (`tests/` — 1 page)
-- [`tests/test_refusal.js`](tests/test_refusal.js): Zero-dependency GJS architectural lint, Page Rule (`16..=256` lines, `<= 8` entries/dir), process-boundary check, GTK4/Libadwaita Preferences inspection, and headless behavioral test suite (`gjs -m tests/test_refusal.js`).
+The repository holds **17 JS pages**: 2 in `tests/`, 3 in `core/`, and 12 in `shell/`.
 
-### GNOME Shell Extension (`extension/` — 11 JS pages across 2 domain trees)
+### Verification & Test Suite (`tests/` — 2 pages)
+- [`tests/test_refusal.js`](tests/test_refusal.js): Zero-dependency GJS architectural lint, Page Rule (`16..=256` lines, `<= 8` entries/dir), process-boundary check, and installed-layout resolution (`gjs -m tests/test_refusal.js`).
+- [`tests/test_functional.js`](tests/test_functional.js): Headless behavioural test suite: grid and drop-slot maths, entry sorting, settings defaults, suite colour sync, and GTK4/Libadwaita Preferences inspection (`gjs -m tests/test_functional.js`).
+
+### GNOME Shell Extension (`core/` and `shell/` — 15 JS pages across 2 domain trees)
 - **Root Entrypoints**:
   - [`shell/extension.js`](shell/extension.js): `SeabedExtension extends Extension` EGO lifecycle entrypoint.
   - [`shell/prefs.js`](shell/prefs.js): `SeabedPreferences extends ExtensionPreferences` 4-tab GTK4 / Libadwaita preferences UI.
-- **Native Compositor Desktop Engine (`extension/desktop/` — 5 pages)**:
+- **Native Compositor Desktop Engine (`shell/desktop/` — 5 pages, `core/desktop/` — 1 page)**:
   - [`desktop_manager.js`](shell/desktop/desktop_manager.js): `Main.layoutManager._backgroundGroup` desktop canvas lifecycle, monitor workarea tracking, and stylesheet manager.
+  - [`desktop_dnd.js`](shell/desktop/desktop_dnd.js): Native drag-and-drop monitor, drop-target slot preview, and external file-manager drop handling.
   - [`desktop_grid.js`](core/desktop/desktop_grid.js): Pure desktop entry sorting (`NAME`, `DESCENDINGNAME`, `MODIFIEDTIME`, `KIND`, `SIZE`) and 4-corner grid slot coordinate math.
   - [`file_scanner.js`](shell/desktop/file_scanner.js): Async `~/Desktop` enumerator, Home & `trash:///` inspector, `Gio.VolumeMonitor` mount tracker, and debounced `Gio.FileMonitor` watcher.
   - [`icon_tile.js`](shell/desktop/icon_tile.js): `St.Button` desktop icon tile actor with symlink emblem, hover/selection accent border, single/double-click activation, and right-click dispatch.
-  - [`context_menu.js`](shell/desktop/context_menu.js): Native GNOME Shell `PopupMenu` for desktop background and icon right-click actions (`Open`, `Move to Trash`, `Empty Trash`, `Unmount`, `New Folder`, `Sort Desktop By`, `Seabed Settings & About…`).
-- **UI, Styling & Settings (`extension/ui/` — 4 JS pages + stylesheet)**:
-  - [`tile_style.js`](core/ui/tile_style.js), `stylesheet.css`
-  - `settings/`: [`color.js`](shell/ui/settings/color.js), [`gsettings.js`](core/ui/settings/gsettings.js), [`prefs_pages.js`](shell/ui/settings/prefs_pages.js)
+  - [`context_menu.js`](shell/desktop/context_menu.js): Native GNOME Shell `PopupMenu` for desktop background and icon right-click actions (`Open in Files`, `Open in Terminal`, `Move to Trash`, `Empty Trash`, `Unmount`, `New Folder on Desktop`, `Sort Desktop By`, `Seabed Settings & About…`).
+- **UI, Styling & Settings (`shell/ui/` — 5 JS pages + stylesheet, `core/ui/` — 2 JS pages)**:
+  - [`tile_style.js`](core/ui/tile_style.js), [`stylesheet.css`](shell/ui/stylesheet.css)
+  - `shell/ui/settings/`: [`color.js`](shell/ui/settings/color.js), [`prefs_rows.js`](shell/ui/settings/prefs_rows.js) (shared Adw row builders), [`appearance_page.js`](shell/ui/settings/appearance_page.js) (Appearance & Borders page), [`about_page.js`](shell/ui/settings/about_page.js) (About & Support page), [`prefs_pages.js`](shell/ui/settings/prefs_pages.js) (public preference API surface)
+  - `core/ui/settings/`: [`gsettings.js`](core/ui/settings/gsettings.js) (typed GSettings wrapper)

@@ -73,8 +73,19 @@ export function _complete_external_drop(tiler, ) {
         const dims = compute_cell_dimensions(tiler.settings.icon_size()), map = tiler.settings.icon_positions();
         const sorted = sort_desktop_entries(tiler.entries,
             tiler.settings.arrange_order(), tiler.settings.sort_special_folders());
-        const slots = compute_dropped_file_slots(moved.length, target.col, target.row,
-            target.local_wa, dims.width, dims.height, tiler.settings.start_corner(), dims.gap, map, sorted);
+        const slots = compute_dropped_file_slots({
+            count: moved.length,
+            start_col: target.col,
+            start_row: target.row,
+            custom_slots: map,
+            entries: sorted,
+        }, {
+            workarea: target.local_wa,
+            cell_width: dims.width,
+            cell_height: dims.height,
+            start_corner: tiler.settings.start_corner(),
+            gap: dims.gap,
+        });
         for (let i = 0; i < moved.length; i += 1) {
             const base = Gio.File.new_for_uri(moved[i]).get_basename(), s = slots[i];
             if (base && s) map[`file:${desk_dir.get_child(base).get_uri()}`] = { col: s.col, row: s.row };
