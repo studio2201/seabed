@@ -84,18 +84,20 @@ function verify_boundaries_and_invariants() {
     const shared = [
         'shell/prefs.js', 'core/desktop/desktop_grid.js', 'core/ui/tile_style.js',
         'shell/ui/settings/color.js', 'core/ui/settings/gsettings.js', 'shell/ui/settings/prefs_pages.js',
+        'shell/ui/settings/prefs_rows.js', 'shell/ui/settings/appearance_page.js',
+        'shell/ui/settings/about_page.js',
     ];
     const compositor_only = ['gi://Meta', 'gi://Clutter', 'gi://St', 'gi://Shell', 'resource:///org/gnome/shell/'];
     for (const rel of shared) {
         for (const raw of read_text(GLib.build_filenamev([REPO_ROOT, rel])).split('\n')) {
-            const code = raw.split('//')[0];
-            for (const sym of compositor_only) assert(!code.includes(sym),
+            for (const sym of compositor_only) assert(!raw.includes(sym),
                 `Process-boundary violation: ${rel} imports '${sym}'`);
         }
     }
     const check_files = [
         'shell/extension.js', 'shell/prefs.js', 'shell/ui/settings/prefs_pages.js', 'shell/desktop/desktop_manager.js',
         'shell/desktop/file_scanner.js', 'shell/desktop/icon_tile.js', 'shell/desktop/context_menu.js',
+        'shell/ui/settings/appearance_page.js', 'shell/ui/settings/about_page.js',
         'metadata.json', 'shell/schemas/org.gnome.shell.extensions.seabed.gschema.xml',
     ];
     const combined = check_files.map((rel) => read_text(GLib.build_filenamev([REPO_ROOT, rel]))).join('\n');
@@ -118,8 +120,11 @@ function verify_boundaries_and_invariants() {
     ];
     for (const req of reqs) assert(combined.includes(req), `Missing invariant: ${req}`);
     assert(!combined.includes('Rust installer') && !combined.includes('cargo install'), 'No Rust CLI reference');
-    assert(!/new Gtk\.Label\(\{[^}]*&amp;/s.test(read_text(GLib.build_filenamev([REPO_ROOT,
-        'shell/ui/settings/prefs_pages.js']))), 'No raw &amp;');
+    for (const rel of ['shell/ui/settings/prefs_pages.js',
+        'shell/ui/settings/appearance_page.js', 'shell/ui/settings/about_page.js']) {
+        assert(!/new Gtk\.Label\(\{[^}]*&amp;/s.test(read_text(GLib.build_filenamev([REPO_ROOT, rel]))),
+            `No raw &amp; in ${rel}`);
+    }
 }
 
 

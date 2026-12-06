@@ -30,7 +30,7 @@ Seabed (`seabed@studio2201.github.io`) is built on four uncompromising engineeri
 ## 3. Process-Boundary & GNOME Shell / EGO Lifecycle Invariants (`tests/test_refusal.js`)
 
 - **ES2022 Strictness**: Zero `var` declarations (`const`/`let` only) and zero loose equality operators (`===`/`!==` only).
-- **Process Boundary Separation**: `shell/prefs.js` runs in the GTK4 `gnome-extensions-app` process. Neither `prefs.js` nor any module in its import chain (`desktop/desktop_grid.js`, `ui/tile_style.js`, `ui/settings/color.js`, `ui/settings/gsettings.js`, `ui/settings/prefs_pages.js`) may import compositor-only typelibs (`gi://Meta`, `gi://Clutter`, `gi://St`, `gi://Shell`, `resource:///org/gnome/shell/*`).
+- **Process Boundary Separation**: `shell/prefs.js` runs in the GTK4 `gnome-extensions-app` process. Neither `prefs.js` nor any module in its import chain (`desktop/desktop_grid.js`, `ui/tile_style.js`, `ui/settings/color.js`, `ui/settings/gsettings.js`, `ui/settings/prefs_pages.js`, `ui/settings/prefs_rows.js`, `ui/settings/appearance_page.js`, `ui/settings/about_page.js`) may import compositor-only typelibs (`gi://Meta`, `gi://Clutter`, `gi://St`, `gi://Shell`, `resource:///org/gnome/shell/*`).
 - **Deterministic EGO Teardown**: `shell/extension.js` performs zero top-level work at import time and deterministically cleans up all `Main.layoutManager._backgroundGroup` actors, `Gio.FileMonitor` instances, `Gio.VolumeMonitor` signal connections, `Gio.Cancellable` handles, named `GLib` timers, popup menus, and loaded stylesheets on `disable()`.
 
 ---
@@ -52,4 +52,4 @@ Seabed (`seabed@studio2201.github.io`) is built on four uncompromising engineeri
   - [`context_menu.js`](shell/desktop/context_menu.js): Native GNOME Shell `PopupMenu` for desktop background and icon right-click actions (`Open`, `Move to Trash`, `Empty Trash`, `Unmount`, `New Folder`, `Sort Desktop By`, `Seabed Settings & About…`).
 - **UI, Styling & Settings (`extension/ui/` — 4 JS pages + stylesheet)**:
   - [`tile_style.js`](core/ui/tile_style.js), `stylesheet.css`
-  - `settings/`: [`color.js`](shell/ui/settings/color.js), [`gsettings.js`](core/ui/settings/gsettings.js), [`prefs_pages.js`](shell/ui/settings/prefs_pages.js)
+  - `settings/`: [`color.js`](shell/ui/settings/color.js), [`gsettings.js`](core/ui/settings/gsettings.js), [`prefs_rows.js`](shell/ui/settings/prefs_rows.js) (shared Adw row builders), [`appearance_page.js`](shell/ui/settings/appearance_page.js) (Appearance & Borders page), [`about_page.js`](shell/ui/settings/about_page.js) (About & Support page), [`prefs_pages.js`](shell/ui/settings/prefs_pages.js) (public preference API surface)
