@@ -222,7 +222,10 @@ export class DesktopIconTile {
         this.sync_style();
     }
     set_selected(sel) { const next = Boolean(sel); if (this.selected !== next) { this.selected = next; this.sync_style(); } }
-    set_drop_hover(dh) { const next = Boolean(dh); if (this.drop_hovered !== next) { this.drop_hovered = next; this.sync_style(); } }
+    set_drop_hover(dh) {
+        const next = Boolean(dh);
+        if (this.drop_hovered !== next) { this.drop_hovered = next; this.sync_style(); }
+    }
     set_position(x, y) { if (!this._dragging && !this._draggable?._dragInProgress) this.actor.set_position(x, y); }
     sync_style() {
         const dims = compute_cell_dimensions(this.settings.icon_size());

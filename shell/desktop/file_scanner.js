@@ -235,7 +235,10 @@ export class DesktopFileScanner {
     }
 
     destroy() {
-        if (this.debounce_id !== 0) { try { GLib.Source.remove(this.debounce_id); } catch (_e) { /* ignore */ } this.debounce_id = 0; }
+        if (this.debounce_id !== 0) {
+            try { GLib.Source.remove(this.debounce_id); } catch (_e) { /* ignore */ }
+            this.debounce_id = 0;
+        }
         if (this.cancellable !== null) { this.cancellable.cancel(); this.cancellable = null; }
         if (this.desktop_monitor !== null) {
             if (this.desktop_sig !== 0) this.desktop_monitor.disconnect(this.desktop_sig);
