@@ -223,7 +223,10 @@ export class DesktopContextMenu {
         for (const [code, label] of SORT_MENU_OPTIONS) {
             const item = sort_sub.menu.addAction(label,
                 () => { this.settings.clear_icon_positions(); this.settings.set_arrange_order(code); });
-            if (typeof item.setOrnament === 'function') item.setOrnament(code === active_order ? PopupMenu.Ornament.DOT : PopupMenu.Ornament.NONE);
+            if (typeof item.setOrnament === 'function') {
+                const mark = code === active_order ? PopupMenu.Ornament.DOT : PopupMenu.Ornament.NONE;
+                item.setOrnament(mark);
+            }
         }
         this.menu.addMenuItem(sort_sub);
         if (this.settings.show_trash()) this._add_item('Empty Trash', () => empty_trash_async(() => this.on_refresh?.()));

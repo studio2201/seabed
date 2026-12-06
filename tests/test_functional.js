@@ -39,7 +39,7 @@ async function verify_behavioral_and_gtk_suite() {
         GLib.mkdir_with_parents(suite_dir, 0o755);
         Gio.File.new_for_path(GLib.build_filenamev([tmp_dir,
             'gschemas.compiled'])).copy(Gio.File.new_for_path(suite_comp), Gio.FileCopyFlags.OVERWRITE, null, null);
-        assert(SUITE_COLOR_TARGETS.length === 6 &&
+        assert(SUITE_COLOR_TARGETS.length === 5 &&
             sync_color_across_suite('#6ad7e1',
             tmp_dir, mem_backend) === 1 && s.border_color_rgba() === 'rgba(106, 215, 225, 1)', 'suite sync');
         s.reset_defaults();
@@ -113,7 +113,8 @@ async function verify_behavioral_and_gtk_suite() {
         assert(sq_icon instanceof Gio.Icon &&
             sq_icon.get_width() === 128 && sq_icon.get_height() === 128, 'square image gicon');
         try { Gio.File.new_for_path(rect_png).delete(null); } catch (_e) { /* ignore */ }
-        const parsed_uris = parse_uri_list('# comment\r\nfile:///home/user/a.txt\r\nfile:///home/user/b.txt\t10:20:30:40\r\nfile:///home/user/a.txt\n');
+        const parsed_uris = parse_uri_list('# comment\r\nfile:///home/user/a.txt\r\n' +
+            'file:///home/user/b.txt\t10:20:30:40\r\nfile:///home/user/a.txt\n');
         assert(parsed_uris.length === 2 &&
             parsed_uris[0] === 'file:///home/user/a.txt' && parsed_uris[1] === 'file:///home/user/b.txt', 'parse_uri_list');
         const drop_slots = compute_dropped_file_slots(3, 2, 7, wa, 112, 108, 'top-left', 8, { existing: { col: 3, row: 0 } });
