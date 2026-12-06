@@ -49,7 +49,8 @@ export function empty_trash_async(on_done) {
         (conn, res) => {
             try { conn.call_finish(res); on_done?.(); return; } catch (_e) { /* fallback to GIO trash enumeration */ }
             const trash = Gio.File.new_for_uri('trash:///');
-            trash.enumerate_children_async('standard::name', Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (src, eres) => {
+            trash.enumerate_children_async('standard::name',
+                Gio.FileQueryInfoFlags.NONE, GLib.PRIORITY_DEFAULT, null, (src, eres) => {
                 let enumerator, deleted = 0;
                 try { enumerator = src.enumerate_children_finish(eres); } catch (_e2) { on_done?.(); return; }
                 const step = () => {
@@ -93,7 +94,8 @@ export function open_terminal_in_dir(dir_path) {
 }
 
 export function is_drop_target_entry(entry) {
-    return Boolean(entry && (entry.kind === 'folder' || entry.kind === 'home' || entry.kind === 'volume' || entry.kind === 'trash'));
+    return Boolean(entry &&
+        (entry.kind === 'folder' || entry.kind === 'home' || entry.kind === 'volume' || entry.kind === 'trash'));
 }
 
 export function move_uris_to_target(source_uris, target_uri, on_done) {
@@ -122,7 +124,8 @@ export function move_uris_to_target(source_uris, target_uri, on_done) {
             null, Gio.DBusCallFlags.NONE, 3000, null,
             (conn, res) => {
                 try { conn.call_finish(res); } catch (_e3) {
-                    for (const [s, d] of pairs) { try { s.move(d, Gio.FileCopyFlags.NONE, null, null); } catch (_e4) { /* ignore */ } }
+                    for (const [s,
+                        d] of pairs) { try { s.move(d, Gio.FileCopyFlags.NONE, null, null); } catch (_e4) { /* ignore */ } }
                 }
                 on_done?.();
             },
@@ -197,11 +200,14 @@ export class DesktopContextMenu {
             this._add_item('Open in Terminal', () => open_terminal_in_dir(entry.path));
         }
         if (!entry.is_special && entry.uri) {
-            this._add_item('Move to Trash', () => Gio.File.new_for_uri(entry.uri).trash_async(GLib.PRIORITY_DEFAULT, null, () => this.on_refresh?.()));
+            this._add_item('Move to Trash',
+                () => Gio.File.new_for_uri(entry.uri).trash_async(GLib.PRIORITY_DEFAULT, null, () => this.on_refresh?.()));
         }
         if (entry.kind === 'trash') this._add_item('Empty Trash', () => empty_trash_async(() => this.on_refresh?.()));
         if (entry.kind === 'volume' && entry.mount) {
-            this._add_item('Unmount', () => { try { entry.mount.unmount_with_operation(Gio.MountUnmountFlags.NONE, null, null, () => this.on_refresh?.()); } catch (_e) { /* ignore */ } });
+            this._add_item('Unmount',
+                () => { try { entry.mount.unmount_with_operation(Gio.MountUnmountFlags.NONE,
+                null, null, () => this.on_refresh?.()); } catch (_e) { /* ignore */ } });
         }
         this.menu.addMenuItem(new PopupMenu.PopupSeparatorMenuItem());
         this._append_common_footer();
@@ -215,7 +221,8 @@ export class DesktopContextMenu {
         this._add_item('Open in Terminal', () => open_terminal_in_dir(desk_path));
         const sort_sub = new PopupMenu.PopupSubMenuMenuItem('Sort Desktop By'), active_order = this.settings.arrange_order();
         for (const [code, label] of SORT_MENU_OPTIONS) {
-            const item = sort_sub.menu.addAction(label, () => { this.settings.clear_icon_positions(); this.settings.set_arrange_order(code); });
+            const item = sort_sub.menu.addAction(label,
+                () => { this.settings.clear_icon_positions(); this.settings.set_arrange_order(code); });
             if (typeof item.setOrnament === 'function') item.setOrnament(code === active_order ? PopupMenu.Ornament.DOT : PopupMenu.Ornament.NONE);
         }
         this.menu.addMenuItem(sort_sub);
