@@ -119,7 +119,8 @@ async function verify_behavioral_and_gtk_suite() {
         const drop_slots = compute_dropped_file_slots(3, 2, 7, wa, 112, 108, 'top-left', 8, { existing: { col: 3, row: 0 } });
         assert(drop_slots.length === 3 &&
             drop_slots[0].col === 2 &&
-            drop_slots[0].row === 7 && drop_slots[1].col === 3 && drop_slots[1].row === 1, 'compute_dropped_file_slots wrap & occupancy');
+            drop_slots[0].row === 7 &&
+                drop_slots[1].col === 3 && drop_slots[1].row === 1, 'compute_dropped_file_slots wrap & occupancy');
         const auto_slots = compute_dropped_file_slots(2, 0, 0, wa, 112, 108, 'top-left', 8, {}, by_name);
         assert(auto_slots.length === 2 &&
             auto_slots[0].col === 0 && auto_slots[0].row === 4 && auto_slots[1].row === 5, 'auto occupancy');
