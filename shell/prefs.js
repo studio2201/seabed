@@ -6,7 +6,7 @@ import Gtk from 'gi://Gtk';
 import { ExtensionPreferences } from 'resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js';
 import {
     ARRANGE_ORDERS, ExtensionSettings, ICON_SIZES, START_CORNERS,
-} from './ui/settings/gsettings.js';
+} from '../core/ui/settings/gsettings.js';
 import {
     bind_settings_keys, build_about_page, build_appearance_page, make_combo_row, make_switch_row,
 } from './ui/settings/prefs_pages.js';

@@ -7,10 +7,10 @@ import Meta from 'gi://Meta';
 import St from 'gi://St';
 import * as DND from 'resource:///org/gnome/shell/ui/dnd.js';
 import * as Main from 'resource:///org/gnome/shell/ui/main.js';
-import { build_drop_preview_inline_style, compute_cell_dimensions } from '../ui/tile_style.js';
-import { ExtensionSettings } from '../ui/settings/gsettings.js';
+import { build_drop_preview_inline_style, compute_cell_dimensions } from '../../core/ui/tile_style.js';
+import { ExtensionSettings } from '../../core/ui/settings/gsettings.js';
 import { DesktopContextMenu, move_uri_to_target, move_uris_to_target, read_external_dnd_uris } from './context_menu.js';
-import { compute_dropped_file_slots, compute_grid_positions, snap_pixel_to_slot, sort_desktop_entries } from './desktop_grid.js';
+import { compute_dropped_file_slots, compute_grid_positions, snap_pixel_to_slot, sort_desktop_entries } from '../../core/desktop/desktop_grid.js';
 import { DesktopFileScanner, resolve_desktop_dir_path } from './file_scanner.js';
 import { DesktopIconTile, find_open_file_manager_target_at, refresh_file_manager_cache } from './icon_tile.js';
 

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 // Pure desktop tile sizing, cell dimension math, and selection/hover border CSS builders.
 
-import { parse_rgba } from './settings/color.js';
+import { parse_rgba } from '../../shell/ui/settings/color.js';
 
 export const ICON_PIXEL_SIZES = Object.freeze({
     tiny: 32,
